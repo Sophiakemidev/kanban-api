@@ -1,0 +1,38 @@
+# Requisições de exemplo (extensão REST Client do VS Code).
+# Rode `npm run dev`, faça o cadastro e cole o token abaixo.
+@base = http://localhost:3333
+@token = cole-o-token-aqui
+
+### Cadastro
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "name": "Sophia", "email": "sophia@exemplo.com", "password": "senha-segura" }
+
+### Login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "sophia@exemplo.com", "password": "senha-segura" }
+
+### Criar tarefa
+POST {{base}}/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "Escrever testes", "priority": "high", "dueDate": "2026-12-01" }
+
+### Listar com filtros
+GET {{base}}/tasks?status=todo&search=testes&page=1&limit=10
+Authorization: Bearer {{token}}
+
+### Quadro Kanban
+GET {{base}}/tasks/board
+Authorization: Bearer {{token}}
+
+### Mover para "fazendo"
+PATCH {{base}}/tasks/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "status": "doing" }
