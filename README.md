@@ -1,6 +1,6 @@
 # Kanban API
 
-![CI](https://github.com/sosoakemi/kanban-api/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/SophiaAkemi1/kanban-api/actions/workflows/ci.yml/badge.svg)
 
 API REST para organizar tarefas em um quadro Kanban (**a fazer → fazendo → feito**), com cadastro, login por JWT e dados separados por usuário.
 
